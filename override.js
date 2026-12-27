@@ -95,6 +95,7 @@ const highSpeedDomains = [
     // 开发者、模型权重、容器与软件包下载源
     'huggingface.co', 'hf.co',
     'github.com', 'githubusercontent.com', 'githubassets.com', 'github.io',
+    'cdnjs.cloudflare.com',
     'docker.com', 'docker.io', 'ghcr.io', 'quay.io', 'gcr.io',
     'npmjs.org', 'npmjs.com', 'pypi.org', 'pythonhosted.org', 'brew.sh', 'crates.io', 'anaconda.org', 'conda.io',
 
@@ -145,7 +146,7 @@ const staticIpDomains = [
     'poe.com', 'quora.com', 'quora-static.net', 'midjourney.com', 'cdn.midjourney.com',
     'elevenlabs.io', 'runwayml.com', 'muse.ai', 'museai.com',
     'client-api.arkoselabs.com', 'openai-api.arkoselabs.com', 'auth0.com',
-    'stripe.com', 'stripe.network', 'stripecdn.com', 'hcaptcha.com', 'challenges.cloudflare.com',
+    'stripe.com', 'stripe.network', 'stripecdn.com', 'hcaptcha.com', 'cloudflare.com', 'challenges.cloudflare.com',
     'withpersona.com', 'identrust.com', 'siftscience.com',
     'intercom.com', 'intercom.io', 'intercomcdn.com', 'intercomassets.com', 'sentry.io', 'datadoghq.com'
 ];
