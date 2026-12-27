@@ -1,0 +1,12 @@
+# 私有配置与构建产物（切勿提交到公开仓库）
+proxies.json
+dist/
+*.private.js
+.dev.vars
+.env
+.env.*
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+node_modules/
