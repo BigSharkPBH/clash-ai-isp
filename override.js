@@ -43,6 +43,20 @@ const CUSTOM_DIRECT_DOMAINS = [];
 const US_NODE_REGEX = /美国|US|🇺🇸|United States|America|洛杉矶|西雅图|硅谷|达拉斯|芝加哥|纽约|圣何塞|凤凰城|波特兰|亚特兰大|迈阿密|华盛顿|拉斯维加斯/i;
 
 // 4. 分流规则清单（欢迎提交 PR 补充完善）
+// 异地组网直连放行（放在防泄漏规则之前，避免拦截 EasyTier / Tailscale 的 STUN P2P 打洞与虚拟网段）
+const vpnDirectRules = [
+    'PROCESS-NAME,easytier-core.exe,DIRECT',
+    'PROCESS-NAME,easytier-gui.exe,DIRECT',
+    'PROCESS-NAME,easytier-core,DIRECT',
+    'PROCESS-NAME,tailscaled.exe,DIRECT',
+    'PROCESS-NAME,tailscaled,DIRECT',
+    'IP-CIDR,100.64.0.0/10,DIRECT,no-resolve',
+    'DOMAIN-SUFFIX,ts.net,DIRECT',
+    'DOMAIN-SUFFIX,tailscale.com,DIRECT',
+    'DOMAIN-SUFFIX,easytier.cn,DIRECT',
+    'DOMAIN-SUFFIX,easytier.top,DIRECT'
+];
+
 const blockAndLeakRules = [
     'DOMAIN-KEYWORD,adservice,REJECT',
     'DOMAIN-SUFFIX,googleadservices.com,REJECT',
@@ -193,7 +207,7 @@ const dnsConfig = {
     'enhanced-mode': 'fake-ip',
     'fake-ip-range': '198.18.0.1/16',
     'fake-ip-filter': [
-        '+.lan', '+.local', '*.localdomain', '*.localhost', '*.invalid',
+        '+.lan', '+.local', '*.localdomain', '*.localhost', '*.invalid', '+.ts.net',
         '+.pool.ntp.org', 'time.*.com', 'ntp.*.com', '+.edu.cn', '*.ntp.org.cn', 'time1.cloud.tencent.com',
         '+.msftconnecttest.com', '+.msftncsi.com',
         'localhost.ptlogin2.qq.com', 'localhost.sec.qq.com', 'localhost.work.weixin.qq.com',
@@ -318,6 +332,7 @@ function main(config) {
     });
 
     config.rules = []
+        .concat(vpnDirectRules)
         .concat(blockAndLeakRules)
         .concat(toSuffixRules(CUSTOM_DIRECT_DOMAINS, 'DIRECT'))
         .concat(toSuffixRules(CUSTOM_HIGH_SPEED_DOMAINS, GROUP_DAILY))
