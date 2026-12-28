@@ -108,10 +108,7 @@ const highSpeedDomains = [
     // 流媒体与游戏商店浏览（Steam 下载本身走下方直连）
     'netflix.com', 'nflxvideo.net', 'nflximg.net',
     'spotify.com', 'scdn.co', 'twitch.tv', 'ttvnw.net',
-    'steampowered.com', 'steamcommunity.com',
-
-    // 常用代理面板与服务
-    'dog.ssrdog.com'
+    'steampowered.com', 'steamcommunity.com'
 ];
 
 // Telegram 官方 IPv4 网段与公共 DNS 探测 IP
@@ -147,6 +144,7 @@ const staticIpDomains = [
     'elevenlabs.io', 'runwayml.com', 'muse.ai', 'museai.com',
     'client-api.arkoselabs.com', 'openai-api.arkoselabs.com', 'auth0.com',
     'stripe.com', 'stripe.network', 'stripecdn.com', 'hcaptcha.com', 'cloudflare.com', 'challenges.cloudflare.com',
+    'ssrdog.com',
     'withpersona.com', 'identrust.com', 'siftscience.com',
     'intercom.com', 'intercom.io', 'intercomcdn.com', 'intercomassets.com', 'sentry.io', 'datadoghq.com'
 ];
